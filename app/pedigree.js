@@ -98,7 +98,7 @@ window.Pedigree = (() => {
     const [clan,clanSize] = partition(core);
     const people = data.people.filter(p => visible.has(p.key));
     const edges = data.edges.filter(e => visible.has(e.a) && visible.has(e.b));
-    // Each wing keeps its direction from Max even when the other wing is filtered out.
+    // Each wing keeps its direction from the root even when the other wing is filtered out.
     const anchorWings = focus === 'root' && visible.has(focus);
     const divided = anchorWings && ['m','f'].every(side=>people.some(p=>p.branch === side));
     const blockOrder = new Map(), clanOrder = new Map();
@@ -108,7 +108,7 @@ window.Pedigree = (() => {
       const center = anchorWings ? direction*(cardW/2+wingGap/2+pitch/2) : (i-(pp.length-1)/2)*2*pitch;
       anchors.set(k,compact && divided ? direction*(cardW/2+8) : center);
       // Put the larger extended family outward, with the two grandparents
-      // still next to one another at Max's end of their branch.
+      // still next to one another at the root end of their branch.
       gp.sort((a,b)=>direction*(size.get(component.get(a))-size.get(component.get(b))) || order.get(a)-order.get(b));
       gp.forEach((g,j) => {
         const x = center + (j-(gp.length-1)/2)*pitch;
@@ -236,7 +236,7 @@ window.Pedigree = (() => {
         if (a.fixed !== b.fixed) return (a.fixed ? -1 : 1) * a.side;
         const ancestorA = pedigree.has(a.keys[0]), ancestorB = pedigree.has(b.keys[0]);
         if (ancestorA !== ancestorB) return ancestorA ? -a.side : a.side;
-        // Near Max, his aunts, uncles and cousins stay inside more distant collateral branches.
+        // Near the root, aunts, uncles and cousins stay inside more distant collateral branches.
         if (level >= focusLevel - 1 && Math.min(a.distance,b.distance) <= 4 && a.distance !== b.distance) {
           return (a.distance - b.distance) * a.side;
         }
@@ -495,7 +495,7 @@ window.Pedigree = (() => {
       const ha = rowHeight.get(la), hb = rowHeight.get(lb);
       let points;
       if (family.divided && e.type === 'parent' && e.b === 'root') {
-        // Each side ends at its own port on Max. The two coloured stems remain
+        // Each side ends at its own port on the root. The two coloured stems remain
         // distinguishable all the way from the parents, even at a small scale.
         const xa = nodeX(e.a), xb = nodeX(e.b)+Math.sign(coordinate(e.a))*32;
         points = [[xa,ya+ha],[xa,ya+ha+10],[xb,yb-12],[xb,yb]];
