@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "workflows": {
+    "items": [
+      {
+        "id": "story",
+        "path": "actions/story.md"
+      },
+      {
+        "id": "profession",
+        "path": "actions/profession.md"
+      },
+      {
+        "id": "memory",
+        "path": "actions/memory.md"
+      },
+      {
+        "id": "photo",
+        "path": "actions/photo.md"
+      }
+    ]
+  },
+  "sources": {
+    "items": [
+      {
+        "id": "catalogue",
+        "path": "sources/catalogue.md"
+      }
+    ]
+  },
+  "outputs": {
+    "items": [
+      {
+        "id": "result",
+        "path": "outputs/result.md"
+      }
+    ]
+  },
+  "checks": {
+    "items": [
+      {
+        "id": "verify",
+        "path": "qa/verify.md"
+      }
+    ]
+  }
+}

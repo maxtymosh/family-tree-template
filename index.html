@@ -54,14 +54,15 @@
           <button type="button" id="showSiblings" data-kind="siblings" aria-pressed="false" title="Рідні й двоюрідні брати та сестри основної особи">Брати й сестри</button>
         </div>
       </div>
-      <label class="generation-control" for="generationDepth">Покоління від основної особи
-        <select id="generationDepth" title="Глибина в поколіннях по обидва боки від основної особи. У режимі «Уся родина» показано також бічні гілки, пов’язані в цих межах."></select>
-      </label>
+      <div class="generation-control">
+        <span id="depthLabel">Покоління від основної особи</span>
+        <div id="generationDepth" role="group" aria-labelledby="depthLabel"></div>
+      </div>
       <output id="graphCount" aria-live="polite"></output>
     </div>
     <div class="lineage-key" id="lineageKey" role="group" aria-label="Підсвітити родинну гілку" hidden></div>
     <div class="context-line" id="familyContext" hidden>
-      <button id="returnView">← До всіх родичів</button><h2 id="familyTitle"></h2>
+      <button id="returnView">До всіх родичів</button><h2 id="familyTitle"></h2>
       <div class="share-action">
         <button type="button" id="copyFamilyLink">Скопіювати посилання на гілку</button>
         <span class="share-feedback" id="familyLinkStatus" role="status"></span>
@@ -106,7 +107,8 @@
       <div class="gallery family-album-grid" id="familyAlbumGrid"></div>
       <p id="familyAlbumEmpty" role="status" hidden>За цим запитом фотографій не знайдено.</p>
     </section>
-    <h2>Аркуші родинного інтерв’ю</h2><p class="byline">Записано власником архіву зі слів родичів.</p>
+    <h2 id="galleryTitle">Скановані матеріали</h2>
+    <p id="emptyAlbum" hidden>Фотографій ще немає. Додайте перший знімок за інструкцією в README.</p>
     <div class="gallery" id="gallery"></div>
   </section>
 </main>

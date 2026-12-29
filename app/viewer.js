@@ -216,7 +216,7 @@
     if (value === 'all') return eligible;
     const depth = Number(value);
     const connected = new Set([rootKey]);
-    // Walking only within the generation band keeps each person's path to Max visible.
+    // Walking only within the generation band keeps each person's path to the root visible.
     for (const key of connected) {
       for (const relative of tree.hiddenNeighbors(connected,key,scope(),kind)) {
         if (generationDistance(relative) <= depth) connected.add(relative);
@@ -238,19 +238,22 @@
     const picker = byId('generationDepth');
     const preset = displayedGeneration();
     const maxDepth = Math.max(1,...Array.from(eligible,generationDistance));
-    const options = [];
-    if (!preset) {
-      const custom = new Option('Вибрані гілки','custom');
-      custom.disabled = true;
-      options.push(custom);
+    const choices = [];
+    for (let depth = 1; depth <= maxDepth; depth++) {
+      const control = elem('button',String(depth));
+      control.type = 'button';
+      control.value = String(depth);
+      control.title = generationNames[depth] || 'Глибина дерева · '+depth;
+      control.setAttribute('aria-label',depth+' · '+control.title);
+      choices.push(control);
     }
-    for (let depth = 1;depth <= maxDepth;depth++) {
-      const name = generationNames[depth] || 'Поколінь від основної особи';
-      options.push(new Option(depth+' · '+name,String(depth)));
-    }
-    options.push(new Option('Усі покоління','all'));
-    picker.replaceChildren(...options);
-    picker.value = preset === 'all' || !preset ? (preset || 'custom') : String(Math.min(Number(preset),maxDepth));
+    const all = elem('button','Усі');
+    all.type = 'button';
+    all.value = 'all';
+    choices.push(all);
+    for (const control of choices) control.setAttribute('aria-pressed',String(control.value === preset));
+    if (!preset) choices.push(elem('span','Вибрані гілки'));
+    picker.replaceChildren(...choices);
   }
 
   let guideGeometry = null, generationLabels = null, lastScrollLeft = null, lastWingWidth = null;
@@ -933,7 +936,7 @@
       const scrollTop = side.scrollTop;
       const page = elem('article', '', 'person-detail');
       const header = elem('header', '', 'person-header detail-header');
-      const back = button('← До картки', () => returnToPerson(), 'detail-back');
+      const back = button('До картки', () => returnToPerson(), 'detail-back');
       const heading = elem('h2',title);
       heading.id = 'personDetailTitle';
       header.append(closePersonButton(),back,elem('p',displayName(p),'meta'),heading);
@@ -1062,8 +1065,7 @@
     if (narrator) return 'Розповідає · '+narrator;
     const primary = names('primary_informant'), other = names('informant');
     if (!primary && !other) return '';
-    return ['Спогади для аркушів маминої лінії',
-      primary && 'Основна розповідачка · '+primary,other && 'Спогадами також ділився · '+other].filter(Boolean).join('\n');
+    return [primary && 'Основне джерело · '+primary,other && 'Спогадами також поділилися · '+other].filter(Boolean).join('\n');
   }
 
   function appendFamilySources(overview, p, citations) {
@@ -1150,6 +1152,7 @@
       return;
     }
     const groups = [
+      ['Знайдені записи',searches.filter(s => s.status === 'found')],
       ['Переглянуті матеріали без збігу',searches.filter(s => ['not-found','partial'].includes(s.status))],
       ['Перевірено лише каталоги й покажчики',searches.filter(s => s.status === 'catalog-only')],
       ['Матеріали, до яких не було доступу',searches.filter(s => s.status === 'access-blocked')]
@@ -1355,9 +1358,12 @@
         if (sourceMode === 'all' && edge.note) b.append(elem('small',edge.note));
         const li = elem('li');
         li.append(b);
-        if (sourceMode === 'all' && edge.uncertain && edge.refs?.length) {
+        if (sourceMode === 'all' && (edge.refs?.length || edge.contradictions?.length)) {
           const evidence = elem('div', '', 'subsources edge-sources');
           for (const n of edge.refs) evidence.append(button(sourceLabel(n), () => openSource(n)));
+          for (const n of edge.contradictions || []) {
+            evidence.append(button('Суперечить зв’язку · '+sourceLabel(n), () => openSource(n)));
+          }
           li.append(evidence);
         }
         list.append(li);
@@ -1416,8 +1422,8 @@
   }
   function sourceLabel(n) {
     const source = data.sources[n];
-    if (source.preview) return 'Фото '+n;
-    return n === 0 ? 'Зі слів основної особи' : source.title;
+    if (source.preview) return 'Фото '+(n+1);
+    return source.title;
   }
   function markdownLink(source) {
     const link = elem('a','Завантажити .md');
@@ -1455,10 +1461,17 @@
                 elem('p',archive.summary));
     const actions = elem('div','','recording-actions');
     const original = elem('a','Перейти до архіву');
-    original.href = archive.url;
     original.target = '_blank';
     original.rel = 'noopener noreferrer';
     original.setAttribute('aria-label','Перейти до архіву · '+source.title);
+    if (/^https?:\/\//i.test(archive.url)) {
+      original.href = archive.url;
+      actions.append(original);
+    }
+    if (!archive.filename) {
+      if (actions.childElementCount) body.append(actions);
+      return;
+    }
     const extension = archive.filename.split('.').pop().toUpperCase();
     const status = elem('p','','recording-status');
     status.setAttribute('role','status');
@@ -1484,7 +1497,7 @@
       }
     });
     download.setAttribute('aria-label','Завантажити '+extension+' · '+source.title);
-    actions.append(original,download);
+    actions.append(download);
     body.append(actions,status);
   }
 
@@ -1688,11 +1701,13 @@
   }
   const gallery = byId('gallery');
   data.sources.forEach((s,n) => {
-    if (!n || !s.preview || familyPhotos.sourceIds.has(s.id)) return;
+    if (!s.preview || familyPhotos.sourceIds.has(s.id)) return;
     const b=button('',()=>openSource(n),'photo');
     const im=document.createElement('img');im.src=s.preview;im.alt='';im.loading='lazy';
-    b.append(im,elem('strong','Фото '+n),elem('span',s.title)); gallery.append(b);
+    b.append(im,elem('strong','Фото '+(n+1)),elem('span',s.title)); gallery.append(b);
   });
+  byId('galleryTitle').hidden = !gallery.childElementCount;
+  byId('emptyAlbum').hidden = Boolean(gallery.childElementCount || familyPhotos.count);
   byId('albumTab').textContent = 'Фотографії · '+(gallery.childElementCount + familyPhotos.count);
   byId('treeTab').onclick=()=>switchTab('tree');
   byId('mapTab').onclick=()=>switchTab('map');
@@ -1726,9 +1741,9 @@
     kind = next;
     setView(scope(),rootKey,preset || 'all');
   };
-  byId('generationDepth').onchange = event => {
+  byId('generationDepth').onclick = event => {
     const preset = event.target.value;
-    if (preset === 'custom') return;
+    if (!preset) return;
     setGeneration(preset);
     byId('results').hidden = true;
     if (selected && !visible.has(selected)) closeSide();

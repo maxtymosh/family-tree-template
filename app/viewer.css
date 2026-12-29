@@ -153,7 +153,9 @@ html:has(#personDrawer[open]){overflow:hidden}
 .kin-filter{gap:6px;max-width:100%}
 .branch-bar button{font-size:13px;padding:5px 10px}
 .generation-control{display:inline-flex;align-items:center;gap:7px;font-size:13px;white-space:nowrap}
-.generation-control select{min-height:33px;max-width:100%;font-size:13px;font-weight:600;color:var(--ink);background:#fffef9;border:1px solid #bcc7b9;border-radius:6px;padding:4px 7px;cursor:pointer}
+#generationDepth{display:flex;align-items:center;flex-wrap:wrap;gap:4px}
+#generationDepth button{min-width:40px;min-height:40px}
+#generationDepth button[aria-pressed="true"]{background:var(--ink);color:white}
 .branch-bar button:disabled{opacity:.55;cursor:default}
 .kinds{gap:1px;border:1px solid #c5ccbf;border-radius:7px;padding:2px;background:#ebece4}
 .kinds button{border:0;background:transparent;border-radius:4px;color:var(--muted)}
@@ -206,10 +208,10 @@ html:has(#personDrawer[open]){overflow:hidden}
  .kinds{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%}
  .kinds button{padding:5px 3px;line-height:1.25}
  .generation-control{display:grid;grid-template-columns:max-content minmax(0,1fr);width:100%}
- .generation-control select{width:100%;min-width:0}
+ .generation-control{display:flex;flex-wrap:wrap}
 }
 @media(pointer:coarse){
- #viewFilters :is(.scopes button,.kinds button,.generation-control select,.lineage-choice){min-height:44px}
+ #viewFilters :is(.scopes button,.kinds button,.generation-control button,.lineage-choice){min-height:44px}
 }
 
 /* Reading a person's story and consulting the search log use the same sidebar. */

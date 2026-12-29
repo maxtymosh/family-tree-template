@@ -124,7 +124,7 @@
       relativeCache.set(key, result);
       return result;
     }
-    // In this display, parents' siblings and first cousins belong to Max's close family.
+    // In this display, parents' siblings and first cousins belong to the close family.
     const family = relatives(root);
     const siblingFamily = new Set([root, ...parents(root).map(parent => parent.key)]);
     for (const relative of [...family.siblings, ...family.cousins]) {

@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "workflows": {
+    "items": [
+      {
+        "id": "start",
+        "path": "actions/start.md"
+      },
+      {
+        "id": "relatives",
+        "path": "actions/relatives.md"
+      },
+      {
+        "id": "trace",
+        "path": "actions/trace.md"
+      }
+    ]
+  },
+  "sources": {
+    "items": [
+      {
+        "id": "catalogue",
+        "path": "sources/catalogue.md"
+      }
+    ]
+  },
+  "outputs": {
+    "items": [
+      {
+        "id": "result",
+        "path": "outputs/result.md"
+      }
+    ]
+  },
+  "checks": {
+    "items": [
+      {
+        "id": "verify",
+        "path": "qa/verify.md"
+      }
+    ]
+  }
+}

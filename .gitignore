@@ -4,3 +4,8 @@ __pycache__/
 .vercel/
 .env
 .env.*
+
+# Personal workspace including snapshots, media and the generated offline viewer.
+/private/
+*.sqlite*
+*.db
