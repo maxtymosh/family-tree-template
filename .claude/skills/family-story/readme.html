@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Історія людини — skill guide</title>
+<style>
+  :root{
+    --ink:#18181b; --ink-2:#3f3f46; --muted:#61616a; --faint:#61616a;
+    --line:#e4e4e7; --line-2:#d4d4d8; --paper:#ffffff; --bg:#f4f4f5;
+    --lime:#c5f04b; --lime-deep:#aadb2e;
+    --sans:system-ui,-apple-system,'Segoe UI',sans-serif;
+    --mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  body{
+    font-family:var(--sans); color:var(--ink); background:var(--bg);
+    line-height:1.5; font-feature-settings:"cv02","cv03","cv04","cv11";
+    padding:clamp(16px,4vw,56px) clamp(12px,4vw,32px); display:flex; justify-content:center;
+  }
+  .card{
+    width:100%; max-width:880px; background:var(--paper);
+    border:1px solid var(--line); border-radius:18px;
+    box-shadow:0 1px 2px rgba(24,24,27,.04),0 12px 40px -12px rgba(24,24,27,.10);
+    overflow:hidden; animation:rise .5s cubic-bezier(.2,.7,.2,1) both;
+  }
+  @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){.card{animation:none}}
+  .crumb{display:flex; align-items:center; gap:8px; padding:16px clamp(20px,4vw,40px) 0;
+    font:500 11.5px/1 var(--mono); letter-spacing:.02em; color:var(--faint); text-transform:uppercase}
+  .crumb b{color:var(--muted);font-weight:600}
+  header{padding:14px clamp(20px,4vw,40px) 26px; border-bottom:1px solid var(--line)}
+  .titlerow{display:flex; align-items:flex-start; justify-content:space-between; gap:16px}
+  h1{font:700 clamp(26px,4.6vw,38px)/1.05 var(--mono); letter-spacing:-.02em; word-break:break-word}
+  .ver{flex:none; display:inline-flex; align-items:center; gap:7px; font:600 12px/1 var(--mono);
+    color:var(--ink-2); background:var(--bg); border:1px solid var(--line); padding:7px 11px;
+    border-radius:999px; white-space:nowrap; margin-top:6px}
+  .ver .dot{width:7px;height:7px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 3px rgba(197,240,75,.25)}
+  .pitch{margin-top:16px; font-size:clamp(16px,2.4vw,19px); line-height:1.45; color:var(--ink-2); max-width:62ch}
+  .pitch .mk{background:linear-gradient(transparent 58%, var(--lime) 58%, var(--lime) 92%, transparent 92%);
+    padding:0 1px; font-weight:600; color:var(--ink)}
+  .tags{display:flex; flex-wrap:wrap; gap:8px; margin-top:18px}
+  .tag{font:500 11.5px/1 var(--mono); color:var(--muted); background:var(--bg); border:1px solid var(--line);
+    padding:6px 10px; border-radius:7px}
+  .tag b{color:var(--ink-2);font-weight:600}
+  section{padding:24px clamp(20px,4vw,40px)}
+  section + section{border-top:1px solid var(--line)}
+  .lbl{display:flex; align-items:center; gap:8px; margin-bottom:16px; font:600 11.5px/1 var(--mono);
+    letter-spacing:.12em; text-transform:uppercase; color:var(--muted)}
+  .lbl::before{content:""; width:9px; height:9px; border-radius:2px; background:var(--lime); flex:none}
+  .prose{font-size:15.5px; line-height:1.6; color:var(--ink-2); max-width:64ch}
+  .prose + .prose{margin-top:12px}
+  .flow{display:flex; flex-wrap:wrap; align-items:stretch; gap:8px}
+  .step{flex:1 1 120px; min-width:120px; background:var(--paper); border:1px solid var(--line-2);
+    border-radius:11px; padding:13px 14px; position:relative}
+  .step .n{font:600 10.5px/1 var(--mono); color:var(--faint); letter-spacing:.05em}
+  .step .t{margin-top:7px; font-weight:600; font-size:14px; color:var(--ink)}
+  .step .d{margin-top:3px; font-size:12px; color:var(--muted); line-height:1.4}
+  .step:not(:last-child)::after{content:""; position:absolute; right:-9px; top:50%; width:9px;
+    border-top:1px solid var(--line-2); z-index:2}
+  @media(max-width:900px){.step{flex-basis:calc(50% - 4px); min-width:240px}}
+  @media(max-width:560px){.step{flex:1 1 100%}
+    .step:not(:last-child)::after{right:auto; left:24px; top:auto; bottom:-9px; width:0; height:9px;
+      border-top:0; border-left:1px solid var(--line-2)}}
+  .cmds{display:grid; grid-template-columns:1fr 1fr; gap:8px}
+  @media(max-width:560px){.cmds{grid-template-columns:1fr}}
+  .cmd{display:flex; align-items:center; gap:10px; padding:11px 13px; background:var(--bg);
+    border:1px solid var(--line); border-radius:9px; border-left:3px solid var(--lime)}
+  .cmd .q{font:600 13px/1 var(--mono); color:var(--faint); flex:none}
+  .cmd .x{font:500 13.5px/1.3 var(--sans); color:var(--ink-2)}
+  .sublede{font-size:14px; line-height:1.55; color:var(--muted); max-width:64ch; margin:-6px 0 16px}
+  .sublede b{color:var(--ink-2); font-weight:600}
+  .note{display:flex; gap:12px; padding:15px 17px; background:var(--bg); border:1px solid var(--line);
+    border-left:3px solid var(--lime); border-radius:11px; font-size:14.5px; line-height:1.55; color:var(--ink-2); max-width:64ch}
+  .note b{color:var(--ink); font-weight:600}
+  .caps{display:grid; grid-template-columns:1fr 1fr; gap:8px}
+  @media(max-width:560px){.caps{grid-template-columns:1fr}}
+  .cap{background:var(--paper); border:1px solid var(--line-2); border-radius:11px; padding:13px 14px}
+  .cap .ch{display:flex; align-items:center; justify-content:space-between; gap:8px}
+  .cap .ct{font-weight:600; font-size:14px; color:var(--ink)}
+  .cap .cd{margin-top:5px; font-size:12.5px; line-height:1.5; color:var(--muted)}
+  .pill{font:600 9.5px/1 var(--mono); letter-spacing:.04em; padding:4px 7px; border-radius:6px;
+    white-space:nowrap; text-transform:uppercase; flex:none}
+  .pill.ok{color:#3f6212; background:rgba(197,240,75,.32); border:1px solid var(--lime-deep)}
+  .pill.dep{color:var(--muted); background:var(--bg); border:1px solid var(--line-2)}
+  .architecture{border-top:1px solid var(--line-2); font-family:var(--mono)}
+  .architecture-root{padding:11px 12px; color:var(--ink); background:var(--bg); border-bottom:1px solid var(--line);
+    font-size:12.5px; font-weight:700; overflow-wrap:anywhere}
+  .architecture-items{display:flex; flex-direction:column}
+  .architecture-item{display:grid; grid-template-columns:minmax(150px,.8fr) minmax(0,1.6fr); gap:18px;
+    align-items:baseline; padding:11px 12px; border-bottom:1px solid var(--line)}
+  .architecture-item code{font:600 12.5px/1.4 var(--mono); color:var(--ink); overflow-wrap:anywhere}
+  .architecture-item span{font:500 12.5px/1.5 var(--sans); color:var(--muted)}
+  .architecture-item span b{color:var(--ink-2); font-weight:600}
+  .architecture-note{margin-top:11px; color:var(--muted); font-size:12.5px; line-height:1.5; max-width:64ch}
+  .architecture-note b{color:var(--ink-2); font-weight:600}
+  @media(max-width:560px){
+    .architecture-item{grid-template-columns:1fr; gap:3px}
+  }
+  .limits{display:flex; flex-direction:column; gap:10px}
+  .limit{display:flex; gap:11px; font-size:14px; line-height:1.5; color:var(--ink-2); max-width:66ch}
+  .limit::before{content:"×"; color:var(--faint); font:600 13px/1.45 var(--mono); flex:none}
+  .limit b{color:var(--ink); font-weight:600}
+  .graph-wrap{border:1px solid var(--line); border-radius:14px; background:var(--paper); padding:6px}
+  svg{display:block; width:100%; height:auto}
+  .graph-mobile{display:none}
+  @media(max-width:900px){
+    .graph-desktop{display:none}
+    .graph-mobile{display:block}
+    .graph-mobile-current{display:flex; align-items:center; justify-content:space-between; gap:12px;
+      padding:13px 14px; border:2px solid var(--lime-deep); border-radius:11px; background:var(--ink);
+      color:var(--paper); font:700 13.5px/1.3 var(--mono)}
+    .graph-mobile-current small{flex:none; color:var(--lime); font:600 10.5px/1 var(--mono);
+      letter-spacing:.03em; text-transform:uppercase}
+    .graph-mobile-edges{display:grid; gap:8px; margin-top:8px}
+    .graph-mobile-edge{padding:12px 13px; border:1px solid var(--line-2); border-radius:10px;
+      background:var(--paper)}
+    .graph-mobile-node{display:block; color:var(--ink); font:600 13px/1.35 var(--mono);
+      overflow-wrap:anywhere}
+    .graph-mobile-relation{display:block; margin-top:5px; color:var(--muted); font-size:12px; line-height:1.45}
+    .graph-mobile-relation b{color:var(--ink-2); font-weight:600}
+  }
+  .legend{display:flex; flex-wrap:wrap; gap:14px 20px; margin-top:14px; font:500 12px/1 var(--mono); color:var(--muted)}
+  .legend span{display:inline-flex; align-items:center; gap:7px}
+  .legend i{width:18px; height:0; border-top:2px solid var(--line-2); display:inline-block}
+  .legend i.in{border-top-color:var(--lime-deep)}
+  footer{padding:16px clamp(20px,4vw,40px); background:var(--bg); border-top:1px solid var(--line);
+    min-height:80px; display:flex; align-items:center; flex-wrap:wrap; justify-content:space-between;
+    gap:8px; font:500 11.5px/1.5 var(--mono); color:var(--faint)}
+  footer a{color:var(--muted); text-decoration:none; border-bottom:1px solid var(--line-2)}
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="crumb"><b>family-tree-template</b> · skill guide · for humans</div>
+  <header>
+    <div class="titlerow">
+      <h1>Історія людини</h1>
+      <span class="ver"><span class="dot"></span>v1.0.0</span>
+    </div>
+    <p class="pitch">Запишіть спогад про людину так, щоб згодом можна було відкрити його джерело.</p>
+
+  </header>
+
+  <section><div class="lbl">Приватність</div><div class="note"><span>Використовуйте вигадані імена, якщо не хочете передавати особисті дані своєму ШІ-помічнику.</span></div></section>
+
+
+  <section><div class="lbl">How it flows</div><div class="flow"><div class="step"><div class="n">01</div><div class="t">Запит</div><div class="d">Запиши спогад про першу роботу Ганни зі слів її сестри. Покажи, звідки взялася кожна деталь.</div></div><div class="step"><div class="n">02</div><div class="t">Перевірка</div><div class="d">Помічник звірить імена, зв’язки й джерела у вашій локальній копії.</div></div><div class="step"><div class="n">03</div><div class="t">Результат</div><div class="d">Після збереження оновіть сторінку власного дерева. Перевірте картку й посилання на джерело.</div></div></div></section>
+
+
+
+  <footer>
+    <span>Covers SKILL.md v1.0.0 · generated 2026-12-29</span>
+    <span>deep reference: <a href="readme.md">readme.md</a> · run it: <a href="SKILL.md">SKILL.md</a></span>
+  </footer>
+</main>
+</body>
+</html>
